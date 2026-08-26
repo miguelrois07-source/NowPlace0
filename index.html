@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NowPlace.</title>
+    <title>NowPlace</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <link rel="icon" href="icon.png">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">NowPlace.</div>
+
+        <div class="header-actions">
+            <button class="search-button">
+                <span class="search-icon">⌕</span>
+                Buscar
+            </button>
+
+            <button id="btnNovoNow" class="new-now-button">
+                <span>+</span>
+                Novo Now
+            </button>
+        </div>
+    <header>
+        <h1>NowPlace</h1>
+        <p>Mostre onde você está agora.</p>
+    </header>
+
+    <!-- HERO -->
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">AQUI E AGORA</div>
+
+                <h1>
+                    Mostre onde você<br>
+                    está <span>agora.</span>
+                </h1>
+
+                <p>
+                    Compartilhe o lugar e o momento em que você está.<br>
+                    Veja o que acontece perto de você.
+                </p>
+
+                <button id="btnHero" class="hero-button">
+                    Criar Meu Now
+                </button>
+            </div>
+
+            <div class="hero-visual">
+                <div class="glow"></div>
+
+                <div class="main-photo">
+                    <img src="https://i.pinimg.com/736x/6d/eb/6a/6deb6a81610df9b70e737b2979eaf9c8.jpg" alt="Lugar onde você está">
+                </div>
+
+                <div class="small-photo">
+                    <img src="https://i.pinimg.com/736x/62/93/dd/6293ddfd128aecad67566515c8a24fc8.jpg" alt="Selfie">
+                </div>
+
+                <div class="photo-location">
+                    <span>●</span>
+                    Agora
+        <section class="camera-area">
+            <h2>Criar um Now</h2>
+            <p id="instrucao">Primeiro, tire uma foto do ambiente</p>
+            <video id="camera" autoplay playsinline>
+            </video>
+                <div class="botoes">
+                    <button id="btnFoto">
+                        Tirar foto do ambiente
+                    </button>
+                    <button id="btnReiniciar" class="secundario">Reiniciar</button>
+                </div>
+            <p id="status"></p>
+        </section>
+            <canvas id="canvas"></canvas>
+        <section id="meuNow" class="meu-now escondido">
+            <h2>Seu Now</h2>
+                <div class="now-card">
+                    <div class="fotos">
+                        <img id="fotoPrincipal" class="foto-principal" draggable="true" alt="Foto do ambiente">
+                        <img id="fotoSecundaria" class="foto-secundaria" draggable="true" alt="Selfie">
+                    </div>
+                    <div class="info-now">
+                        <strong>Você</strong>
+                        <p id="localizacao">Obtendo localização...</p>
+                        <div id="map"></div>
+                        <small>Arraste uma foto sobre a outra para trocar</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DOS NOWS -->
+        <section class="nows-section">
+            <div class="section-top">
+                <div>
+                    <div class="eyebrow">PERTO DE VOCÊ</div>
+                    <h2>Nows recentes</h2>
+        <section class="perto">
+            <h2>Nows perto de você</h2>
+                <div id="bloqueado" class="bloqueado">
+                    <span>🔒</span>
+                    <p>Poste um Now para ver o que as pessoas próximas estão fazendo.</p>
+                </div>
+
+                <span id="status24h" class="status">
+                    🔒 Bloqueado
+                </span>
+            </div>
+
+            <!-- BLOQUEADO -->
+            <div id="lockedMessage" class="locked-message">
+                <div class="locked-symbol">✦</div>
+
+                <h3>Faça um Now para desbloquear.</h3>
+
+                <p>
+                    Publique seu momento atual para descobrir
+                    o que está acontecendo perto de você.
+                </p>
+
+                <button id="btnUnlock" class="hero-button">
+                    Criar Meu Now
+                </button>
+            </div>
+
+            <!-- FEED -->
+            <div id="feed" class="feed hidden"></div>
+             <div id="feed" class="feed escondido"></div>
+        </section>
+    </main>
+
+    <!-- MODAL DA CÂMERA -->
+    <div id="cameraModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <span id="cameraStep" class="step">ETAPA 1 DE 2</span>
+                    <h2 id="cameraTitle">Fotografe o ambiente</h2>
+                </div>
+
+                <button id="btnCloseCamera" class="close-btn">×</button>
+            </div>
+
+            <div class="camera-container">
+                <video id="camera" autoplay playsinline muted></video>
+
+                <canvas id="canvas" class="hidden"></canvas>
+
+                <div class="camera-guide">
+                    <div class="guide-box"></div>
+                </div>
+            </div>
+
+            <div id="previewContainer" class="preview-container hidden">
+                <img id="previewImage" alt="Foto capturada">
+            </div>
+
+            <div class="camera-info">
+                <span id="cameraInstruction">
+                    Aponte a câmera para o ambiente.
+                </span>
+            </div>
+
+            <button id="btnCapture" class="capture-btn">
+                <span></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DE PUBLICAÇÃO -->
+    <div id="publishModal" class="modal hidden">
+        <div class="modal-content publish-content">
+            <div class="modal-header">
+                <div>
+                    <span class="step">SEU NOW</span>
+                    <h2>Confira seu momento.</h2>
+                </div>
+
+                <button id="btnClosePublish" class="close-btn">×</button>
+            </div>
+
+            <div class="final-preview">
+                <img
+                    id="environmentPreview"
+                    class="final-environment"
+                    alt="Ambiente"
+                >
+
+                <img
+                    id="selfiePreview"
+                    class="final-selfie"
+                    alt="Selfie"
+                >
+            </div>
+
+            <div class="location-box">
+                <div class="location-icon">●</div>
+
+                <div>
+                    <strong id="locationName">
+                        Buscando localização...
+                    </strong>
+
+                    <span id="coordinates">
+                        Obtendo coordenadas...
+                    </span>
+                </div>
+            </div>
+
+            <div class="publish-actions">
+                <button id="btnRetake" class="btn-secondary">
+                    Tirar novamente
+                </button>
+
+                <button id="btnPublish" class="btn-primary">
+                    Publicar Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
